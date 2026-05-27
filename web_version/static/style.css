@@ -1,0 +1,172 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #00BFFF;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.main {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Canvas panel ── */
+.canvas-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#canvas {
+  background: #000;
+  border: 2px solid #333;
+  border-radius: 8px;
+  cursor: crosshair;
+  display: block;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: filter 0.15s;
+}
+button:hover { filter: brightness(1.15); }
+
+#btn-predict { background: #0078D7; color: #fff; }
+#btn-clear   { background: #E74C3C; color: #fff; }
+
+/* ── Result panel ── */
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 240px;
+}
+
+.digit-display {
+  background: #0f0f1f;
+  border: 2px solid #333;
+  border-radius: 8px;
+  text-align: center;
+  padding: 16px 24px;
+}
+
+.digit-display .label {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#predicted-digit {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #00BFFF;
+  line-height: 1.1;
+}
+
+#confidence-text {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* ── Probability bars ── */
+.bars-box {
+  background: #0f0f1f;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bars-box .label {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.bar-row .digit-lbl {
+  width: 14px;
+  text-align: right;
+  color: #ccc;
+  font-weight: 600;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: #2a2a3e;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: #444;
+  transition: width 0.25s ease;
+  width: 0%;
+}
+
+.bar-fill.winner { background: #00BFFF; }
+
+.bar-row .pct-lbl {
+  width: 38px;
+  text-align: right;
+  color: #999;
+  font-size: 0.78rem;
+}
+
+/* ── Status ── */
+#status {
+  font-size: 0.82rem;
+  color: #888;
+  text-align: center;
+  margin-top: 4px;
+}
